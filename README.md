@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Operation Air Ministry
 
-## Getting Started
+Production-ready multi-page website for Operation Air Ministry — a nonprofit ministry helping qualifying seniors on fixed incomes in Liberty County receive working air-conditioning units.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS v4 + custom design system
+- Framer Motion
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Routes
 
-## Learn More
+| Path | Page |
+|------|------|
+| `/` | Cinematic intro |
+| `/home` | Home |
+| `/about` | About Us |
+| `/services` | How We Help |
+| `/testimonials` | Stories of Relief |
+| `/contact` | Contact |
 
-To learn more about Next.js, take a look at the following resources:
+## Configuration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Editable content lives in `src/data/`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `config.ts` — organization details, pending links, SEO defaults, form endpoint
+- `navigation.ts` — primary/footer nav
+- `eligibility.ts` — qualification criteria
+- `steps.ts` — process steps, values, timeline
+- `testimonials.ts` — permissioned stories (empty until supplied)
 
-## Deploy on Vercel
+### Pending client items
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Update these in `src/data/config.ts` when verified:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Donation URL
+- Social URLs
+- Physical address
+- Form endpoint (Formspree, Netlify Forms, etc.)
+- Canonical site URL (`seoDefaults.canonicalBase`)
+- Approved photography
+- Real testimonials (add to `testimonials.ts` with `permissionConfirmed: true`)
+
+Until a form endpoint is set, contact submissions open a mailto draft so messages are never silently discarded.
+
+## Accessibility
+
+- Large body text (17px mobile / 18px desktop)
+- Skip-to-content link
+- Keyboard navigation and focus styles
+- `prefers-reduced-motion` support (static intro, no haze/parallax, short fades)
+- Session-aware intro (does not auto-replay on internal navigation)
+- Replay Intro available in the footer

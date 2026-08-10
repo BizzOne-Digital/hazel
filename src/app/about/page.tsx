@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import {
+  AboutHero,
+  AboutMission,
+  WhyItMatters,
+  ValuesSection,
+  VolunteerStory,
+} from "@/components/about/AboutSections";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "About Us",
+  description:
+    "Learn how Operation Air Ministry volunteers source, purchase, deliver and install air-conditioning units for qualifying seniors in Liberty County.",
+  path: "/about",
+});
+
+export default function AboutPage() {
+  return (
+    <main id="main-content">
+      <AboutHero />
+      <AboutMission />
+      <WhyItMatters />
+      <ValuesSection />
+      <VolunteerStory />
+    </main>
+  );
+}
