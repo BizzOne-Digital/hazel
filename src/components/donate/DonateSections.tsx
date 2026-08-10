@@ -48,6 +48,22 @@ export function DonateHero() {
           install air-conditioning units for qualifying seniors in Liberty
           County. Assistance is free to the senior — gifts keep that work going.
         </p>
+        {isPayPalConfigured() && (
+          <div className="cta-row" style={{ marginTop: "1.75rem" }}>
+            <a
+              href={
+                paypal.donateUrl ??
+                "https://www.paypal.com/donate/?business=XBDKEYTSFAKEG&no_recurring=0&item_name=I+provide+air+conditioners+to+senior+citizens+who+can%E2%80%99t+afford+one+on+a+fixed+income&currency_code=USD"
+              }
+              className="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Donate with PayPal — opens in a new tab"
+            >
+              Donate
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -66,9 +82,8 @@ export function DonateGiving() {
               Give with PayPal
             </h2>
             <p className="lead" style={{ marginTop: "1rem" }}>
-              Choose an amount below and complete your donation on PayPal’s
-              secure website. Every gift goes toward getting a working unit into
-              a senior’s home.
+              Use the Donate button below to give securely through PayPal.
+              Every gift goes toward getting a working unit into a senior’s home.
             </p>
           </Reveal>
           <Reveal delay={0.1}>

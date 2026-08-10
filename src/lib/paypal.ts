@@ -3,15 +3,22 @@ import { paypal } from "@/data/config";
 /** True when at least one PayPal destination has been supplied */
 export function isPayPalConfigured(): boolean {
   return Boolean(
-    paypal.hostedButtonId || paypal.businessEmail || paypal.paypalMeHandle
+    paypal.donateUrl ||
+      paypal.hostedButtonId ||
+      paypal.businessEmail ||
+      paypal.paypalMeHandle
   );
 }
 
 /**
  * Builds a PayPal donation URL.
- * Amount is optional — when omitted the donor chooses on PayPal.
+ * Prefers the client-supplied full donate link when available.
  */
 export function buildPayPalDonateUrl(amount?: number | null): string | null {
+  if (paypal.donateUrl) {
+    return paypal.donateUrl;
+  }
+
   const validAmount =
     typeof amount === "number" && Number.isFinite(amount) && amount > 0
       ? amount.toFixed(2)
@@ -30,7 +37,7 @@ export function buildPayPalDonateUrl(amount?: number | null): string | null {
       business: paypal.businessEmail,
       currency_code: paypal.currency,
       item_name: paypal.itemName,
-      no_note: "0",
+      no_recurring: "0",
     });
     if (validAmount) params.set("amount", validAmount);
     return `https://www.paypal.com/donate/?${params.toString()}`;

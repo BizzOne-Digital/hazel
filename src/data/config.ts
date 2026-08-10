@@ -54,29 +54,24 @@ function envOrNull(value: string | undefined): string | null {
 /**
  * PayPal donation configuration.
  *
- * DEVELOPER NOTE — no server or database is required for this setup.
- * Set ONE of these in `.env.local` (or fill the values below):
- *
- * 1. NEXT_PUBLIC_PAYPAL_HOSTED_BUTTON_ID  (recommended)
- *    PayPal → Pay & Get Paid → Buttons → Donations → create a donate button,
- *    then copy the hosted_button_id value.
- *
- * 2. NEXT_PUBLIC_PAYPAL_BUSINESS_EMAIL
- *    The PayPal account email that should receive donations.
- *
- * 3. NEXT_PUBLIC_PAYPAL_ME_HANDLE
- *    A PayPal.Me handle, e.g. "operationairministry" (not the full URL).
- *
- * Until one value is supplied, the donate page shows phone/email
- * giving instructions instead of a non-functional payment button.
+ * Primary option: `donateUrl` — the ministry's full PayPal donate link.
+ * Optional fallbacks below can also be set via `.env.local`.
  */
 export const paypal = {
+  /**
+   * Client-supplied PayPal donate link.
+   * Opens PayPal’s secure donation page in a new tab.
+   */
+  donateUrl:
+    envOrNull(process.env.NEXT_PUBLIC_PAYPAL_DONATE_URL) ??
+    "https://www.paypal.com/donate/?business=XBDKEYTSFAKEG&no_recurring=0&item_name=I+provide+air+conditioners+to+senior+citizens+who+can%E2%80%99t+afford+one+on+a+fixed+income&currency_code=USD",
   hostedButtonId: envOrNull(process.env.NEXT_PUBLIC_PAYPAL_HOSTED_BUTTON_ID),
   businessEmail: envOrNull(process.env.NEXT_PUBLIC_PAYPAL_BUSINESS_EMAIL),
   paypalMeHandle: envOrNull(process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE),
   currency: "USD",
-  itemName: "Operation Air Ministry donation",
-  /** Suggested amounts shown as quick-select buttons */
+  itemName:
+    "I provide air conditioners to senior citizens who can’t afford one on a fixed income",
+  /** Suggested amounts shown as quick-select buttons (optional panel) */
   suggestedAmounts: [25, 50, 100, 250] as const,
   /**
    * NOT VERIFIED: 501(c)(3) status and tax-deductibility have not been
