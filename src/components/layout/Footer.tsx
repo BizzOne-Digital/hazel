@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { footerNav } from "@/data/navigation";
 import { organization, introSessionKey } from "@/data/config";
 import { getAssistanceHref, getSupportHref } from "@/lib/utils";
+import { Logo } from "@/components/ui/Logo";
 
 export function Footer() {
   const router = useRouter();
@@ -29,12 +30,18 @@ export function Footer() {
           }}
         >
           <div>
-            <p
-              className="display"
-              style={{ fontSize: "1.5rem", margin: "0 0 1rem", fontWeight: 600 }}
+            <Link
+              href="/home"
+              aria-label={`${organization.name} home`}
+              style={{
+                display: "inline-block",
+                textDecoration: "none",
+                color: "inherit",
+                marginBottom: "1rem",
+              }}
             >
-              {organization.name}
-            </p>
+              <Logo className="logo--footer" decorative />
+            </Link>
             <p style={{ color: "var(--sand)", maxWidth: "28rem", margin: 0 }}>
               {organization.footerStatement}
             </p>

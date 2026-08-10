@@ -7,6 +7,7 @@ import { primaryNav } from "@/data/navigation";
 import { organization } from "@/data/config";
 import { getAssistanceHref, getSupportHref, cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Logo } from "@/components/ui/Logo";
 
 type Props = {
   variant?: "auto" | "solid" | "transparent" | "dark";
@@ -102,19 +103,15 @@ export function Header({ variant = "auto" }: Props) {
         >
           <Link
             href="/home"
-            className="display logo-text"
+            aria-label={`${organization.name} home`}
             style={{
-              fontSize: "clamp(0.88rem, 1.6vw, 1.15rem)",
-              letterSpacing: "0.04em",
               textDecoration: "none",
-              fontWeight: 600,
-              maxWidth: "min(14rem, 55vw)",
-              lineHeight: 1.2,
+              color: "inherit",
               minWidth: 0,
               flex: "1 1 auto",
             }}
           >
-            {organization.name.toUpperCase()}
+            <Logo decorative />
           </Link>
 
           <nav
@@ -198,9 +195,7 @@ export function Header({ variant = "auto" }: Props) {
               marginBottom: "2rem",
             }}
           >
-            <span className="display" style={{ fontSize: "1.1rem", fontWeight: 600 }}>
-              {organization.name}
-            </span>
+            <Logo decorative />
             <button
               ref={closeRef}
               type="button"

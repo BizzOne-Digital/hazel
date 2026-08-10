@@ -12,6 +12,7 @@ import { AtmosphericParticles } from "@/components/effects/AtmosphericParticles"
 import { HeatHaze } from "@/components/effects/HeatHaze";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroImage } from "@/components/ui/AtmosphericImage";
+import { Logo } from "@/components/ui/Logo";
 
 type Scene = 1 | 2 | 3 | 4;
 
@@ -326,6 +327,14 @@ export function CinematicIntro() {
           >
             <HeroImage image="coolRelief" priority overlay="dark" />
             <AtmosphericParticles mode="cool" density={20} />
+            <motion.div
+              style={{ position: "relative", zIndex: 2, marginBottom: "1.25rem" }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <Logo markOnly />
+            </motion.div>
             <motion.h1
               className="display"
               style={{
