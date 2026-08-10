@@ -31,9 +31,9 @@ export function MissionStatement() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="lead" style={{ marginTop: "1.25rem" }}>
-                Operation Air Ministry sources, purchases, delivers and installs
+                Operation Air Ministry sources, provides, delivers and installs
                 air-conditioning units for qualifying seniors who have no working
-                cooling system at home.
+                cooling system at home — free of charge to those who qualify.
               </p>
             </Reveal>
           </div>
@@ -51,7 +51,7 @@ export function MissionStatement() {
             marginTop: "1rem",
             alignItems: "center",
           }}
-          aria-label="How volunteers help: source, purchase, deliver, install"
+          aria-label="How volunteers help: source, provide, deliver, install"
         >
           {missionActions.map((action, i) => (
             <div key={action} style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>

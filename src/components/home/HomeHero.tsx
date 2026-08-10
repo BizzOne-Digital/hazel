@@ -3,7 +3,7 @@
 import { useScroll, useTransform, motion } from "framer-motion";
 import { useRef } from "react";
 import { organization } from "@/data/config";
-import { getAssistanceHref, getSupportHref } from "@/lib/utils";
+import { getAssistanceHref } from "@/lib/utils";
 import { AtmosphericParticles } from "@/components/effects/AtmosphericParticles";
 import { CoolAirWave } from "@/components/effects/CoolAirWave";
 import { HeatHaze } from "@/components/effects/HeatHaze";
@@ -129,8 +129,8 @@ export function HomeHero() {
               Request Assistance
             </ButtonLink>
           </MagneticCTA>
-          <ButtonLink href={getSupportHref()} variant="ghost-light">
-            Support the Mission
+          <ButtonLink href="/donate" variant="cool">
+            Donate
           </ButtonLink>
         </div>
         <p style={{ marginTop: "1.75rem" }}>

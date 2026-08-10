@@ -92,7 +92,10 @@ export function Footer() {
                 <Link href={getAssistanceHref()}>Request Assistance</Link>
               </li>
               <li>
-                <Link href={getSupportHref()}>Support the Mission</Link>
+                <Link href={getSupportHref()}>Donate with PayPal</Link>
+              </li>
+              <li>
+                <Link href="/donate#other-ways">Support the Mission</Link>
               </li>
             </ul>
           </div>

@@ -1,8 +1,8 @@
-import { pendingLinks, fallbackRoutes } from "@/data/config";
+import { fallbackRoutes } from "@/data/config";
 
-/** Returns verified donation URL or contact fallback */
+/** Support/donation entry point — the on-site donate page */
 export function getSupportHref(): string {
-  return pendingLinks.donationUrl ?? fallbackRoutes.donation;
+  return fallbackRoutes.donation;
 }
 
 export function getAssistanceHref(): string {

@@ -14,7 +14,7 @@ export const howItWorksSteps = [
     number: "03",
     title: "We Source the Unit",
     description:
-      "Volunteers locate and purchase an appropriate air-conditioning unit.",
+      "Volunteers locate and pay for an appropriate air-conditioning unit. There is no cost to the senior.",
   },
   {
     number: "04",
@@ -30,8 +30,9 @@ export const assistanceProvided = [
     description: "Locating an appropriate air-conditioning unit for the home.",
   },
   {
-    title: "Purchasing",
-    description: "Purchasing the unit through the ministry’s volunteer process.",
+    title: "Ministry-funded unit",
+    description:
+      "The ministry covers the cost of the unit. Qualifying seniors do not buy or pay for it — this assistance is free.",
   },
   {
     title: "Delivering",
@@ -42,6 +43,10 @@ export const assistanceProvided = [
     description: "Assisting with installation so the home can begin to cool.",
   },
 ] as const;
+
+/** Displayed prominently so no visitor thinks they must pay */
+export const freeOfChargeNotice =
+  "This is a free service for qualifying seniors. Operation Air Ministry sources the unit, covers the cost, delivers it and helps with installation. You will never be asked to pay for the unit, the delivery or the installation.";
 
 export const requestTimeline = [
   {
@@ -65,7 +70,7 @@ export const requestTimeline = [
     id: "sourcing",
     title: "Unit sourcing",
     description:
-      "Volunteers source and purchase an appropriate air-conditioning unit.",
+      "Volunteers source the unit and cover the cost — nothing is charged to the senior.",
   },
   {
     id: "delivery",
@@ -75,7 +80,7 @@ export const requestTimeline = [
   },
 ] as const;
 
-export const missionActions = ["source", "purchase", "deliver", "install"] as const;
+export const missionActions = ["source", "provide", "deliver", "install"] as const;
 
 export const values = [
   {

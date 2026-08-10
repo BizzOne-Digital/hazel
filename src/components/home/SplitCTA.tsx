@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { getAssistanceHref, getSupportHref } from "@/lib/utils";
+import { getAssistanceHref } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -104,8 +104,8 @@ export function SplitCTA() {
           safer homes to Liberty County.
         </p>
         <div className="cta-row">
-          <ButtonLink href={getSupportHref()} variant="cool">
-            Support the Mission
+          <ButtonLink href="/donate" variant="cool">
+            Donate
           </ButtonLink>
         </div>
       </div>

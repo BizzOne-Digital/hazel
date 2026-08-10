@@ -32,6 +32,7 @@ npm start
 | `/about` | About Us |
 | `/services` | How We Help |
 | `/testimonials` | Stories of Relief |
+| `/donate` | Donate (PayPal) |
 | `/contact` | Contact |
 
 ## Configuration
@@ -44,19 +45,29 @@ Editable content lives in `src/data/`:
 - `steps.ts` — process steps, values, timeline
 - `testimonials.ts` — permissioned stories (empty until supplied)
 
+### PayPal donations
+
+The `/donate` page uses PayPal’s hosted donation flow (no server or database).
+Copy `.env.example` to `.env.local` and set **one** of:
+
+| Env variable | Where to get it |
+|--------------|-----------------|
+| `NEXT_PUBLIC_PAYPAL_HOSTED_BUTTON_ID` (recommended) | PayPal → Donations button → copy `hosted_button_id` |
+| `NEXT_PUBLIC_PAYPAL_BUSINESS_EMAIL` | PayPal account email that receives donations |
+| `NEXT_PUBLIC_PAYPAL_ME_HANDLE` | PayPal.Me handle only, e.g. `operationairministry` |
+
+Until one is set, `/donate` shows phone and email giving instructions instead of a non-functional button.
+
+Tax-deductible language is omitted until 501(c)(3) status is verified.
+
 ### Pending client items
 
-Update these in `src/data/config.ts` when verified:
-
-- Donation URL
-- Social URLs
-- Physical address
-- Form endpoint (Formspree, Netlify Forms, etc.)
+- PayPal env value (above)
+- Social URLs, physical address
+- Form endpoint in `src/data/config.ts`
 - Canonical site URL (`seoDefaults.canonicalBase`)
 - Approved photography
-- Real testimonials (add to `testimonials.ts` with `permissionConfirmed: true`)
-
-Until a form endpoint is set, contact submissions open a mailto draft so messages are never silently discarded.
+- Real testimonials in `testimonials.ts`
 
 ## Accessibility
 

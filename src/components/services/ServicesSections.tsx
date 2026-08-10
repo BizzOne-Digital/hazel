@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   assistanceProvided,
+  freeOfChargeNotice,
   requestTimeline,
 } from "@/data/steps";
 import {
@@ -57,7 +58,7 @@ export function ServicesHero() {
         </p>
         <p className="lead" style={{ color: "var(--sand)", marginTop: "1.25rem" }}>
           Our assistance process is designed to help qualifying seniors without
-          a working air conditioner.
+          a working air conditioner. Assistance is provided free of charge.
         </p>
       </div>
     </section>
@@ -89,6 +90,13 @@ export function AssistanceProvided() {
             <EditorialImage image="airflowLight" />
           </Reveal>
         </div>
+
+        <Reveal>
+          <p className="cost-notice" style={{ marginBottom: "2rem" }}>
+            <strong>Free of charge.</strong> {freeOfChargeNotice}
+          </p>
+        </Reveal>
+
         <ul
           className="grid-safe grid-safe-2"
           style={{
@@ -270,9 +278,16 @@ export function NonprofitNote() {
           <h2 id="nonprofit-note" className="display display-md text-balance">
             A ministry, not a commercial service
           </h2>
-          <p className="lead" style={{ margin: "1.25rem auto 2rem" }}>
+          <p className="lead" style={{ margin: "1.25rem auto 1rem" }}>
             This is a nonprofit ministry. Air-conditioning assistance is not
             presented as a commercial service or pricing package.
+          </p>
+          <p
+            className="lead"
+            style={{ margin: "0 auto 2rem", fontWeight: 600 }}
+          >
+            There is no price and no fee. Qualifying seniors receive the unit
+            free of charge.
           </p>
           <ButtonLink href={getAssistanceHref()} variant="primary">
             Contact Us About Assistance

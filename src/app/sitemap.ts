@@ -7,6 +7,7 @@ const routes = [
   "/about",
   "/services",
   "/testimonials",
+  "/donate",
   "/contact",
 ];
 

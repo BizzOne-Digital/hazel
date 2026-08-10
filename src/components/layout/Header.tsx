@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { primaryNav } from "@/data/navigation";
 import { organization } from "@/data/config";
-import { getAssistanceHref, getSupportHref, cn } from "@/lib/utils";
+import { getAssistanceHref, cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Logo } from "@/components/ui/Logo";
 
@@ -33,6 +33,7 @@ export function Header({ variant = "auto" }: Props) {
     pathname === "/about" ||
     pathname === "/services" ||
     pathname === "/testimonials" ||
+    pathname === "/donate" ||
     pathname === "/contact";
 
   useEffect(() => {
@@ -130,11 +131,11 @@ export function Header({ variant = "auto" }: Props) {
               </Link>
             ))}
             <ButtonLink
-              href={getSupportHref()}
+              href="/donate"
               variant={headerClass.includes("solid") ? "secondary" : "ghost-light"}
               className="header-cta"
             >
-              Support the Mission
+              Donate
             </ButtonLink>
             <ButtonLink
               href={getAssistanceHref()}
@@ -237,8 +238,8 @@ export function Header({ variant = "auto" }: Props) {
             <ButtonLink href={getAssistanceHref()} variant="primary">
               Request Assistance
             </ButtonLink>
-            <ButtonLink href={getSupportHref()} variant="ghost-light">
-              Support the Mission
+            <ButtonLink href="/donate" variant="ghost-light">
+              Donate
             </ButtonLink>
           </div>
         </div>

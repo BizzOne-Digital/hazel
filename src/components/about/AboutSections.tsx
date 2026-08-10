@@ -65,15 +65,16 @@ export function AboutMission() {
         <div>
           <Reveal>
             <h2 id="about-mission" className="display display-md">
-              We purchase. We deliver. We install.
+              We provide. We deliver. We install.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="lead" style={{ marginTop: "1.25rem" }}>
-              Our volunteers source and purchase air-conditioning units,
+              Our volunteers source air-conditioning units, cover the cost,
               personally deliver them and assist with installation at seniors’
-              homes. The mission is direct: respond to a serious need with
-              practical, compassionate action.
+              homes — free of charge to qualifying seniors. The mission is
+              direct: respond to a serious need with practical, compassionate
+              action.
             </p>
           </Reveal>
         </div>

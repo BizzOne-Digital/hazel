@@ -11,7 +11,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "About Us",
   description:
-    "Learn how Operation Air Ministry volunteers source, purchase, deliver and install air-conditioning units for qualifying seniors in Liberty County.",
+    "Learn how Operation Air Ministry volunteers source, provide, deliver and install air-conditioning units free of charge for qualifying seniors in Liberty County.",
   path: "/about",
 });
 
