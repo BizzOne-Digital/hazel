@@ -35,8 +35,8 @@ export const pendingLinks = {
   },
   /** NOT PROVIDED: No physical address supplied */
   physicalAddress: null as string | null,
-  /** PENDING: Connect a real form endpoint (Formspree, Netlify Forms, etc.) */
-  formEndpoint: null as string | null,
+  /** Contact form API — sends via AOL SMTP when server env vars are set */
+  formEndpoint: "/api/contact",
   /**
    * NOT PROVIDED: No approved client photography supplied.
    * Site currently uses abstract environmental visuals in /public/images.

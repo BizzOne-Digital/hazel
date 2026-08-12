@@ -45,6 +45,23 @@ Editable content lives in `src/data/`:
 - `steps.ts` — process steps, values, timeline
 - `testimonials.ts` — permissioned stories (empty until supplied)
 
+### Contact form email (AOL SMTP)
+
+Submissions from `/contact` are sent to **hlove1957@aol.com** via AOL SMTP.
+
+Set these in `.env.local` (see `.env.example`):
+
+| Variable | Value |
+|----------|-------|
+| `SMTP_HOST` | `smtp.aol.com` |
+| `SMTP_PORT` | `587` |
+| `SMTP_USER` | `hlove1957@aol.com` |
+| `SMTP_PASS` | AOL app password (not your regular login password) |
+| `SMTP_FROM` | `hlove1957@aol.com` |
+| `SMTP_TO` | `hlove1957@aol.com` |
+
+Restart the dev server after changing env values. On production hosting (Vercel, etc.), add the same variables in the project settings — never commit `.env.local`.
+
 ### PayPal donations
 
 The `/donate` page uses PayPal’s hosted donation flow (no server or database).

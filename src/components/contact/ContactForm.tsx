@@ -21,6 +21,8 @@ type FormState = {
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
 
+type SubmitStatus = "idle" | "submitting" | "success" | "error" | "mailto";
+
 function resolveInitialReason(purpose: string | null): string {
   if (!purpose) return contactPurposeMap.general.value;
   const key = purpose.toLowerCase();
@@ -30,12 +32,6 @@ function resolveInitialReason(purpose: string | null): string {
   return contactPurposeMap.general.value;
 }
 
-/**
- * Contact form with modular submission.
- * DEVELOPER NOTE: Set pendingLinks.formEndpoint in src/data/config.ts
- * to a verified endpoint (e.g. Formspree). Until then, submission falls
- * back to a mailto: draft so information is never silently discarded.
- */
 export function ContactForm() {
   const searchParams = useSearchParams();
   const purpose = searchParams.get("purpose");
@@ -49,9 +45,7 @@ export function ContactForm() {
     eligibilityAck: false,
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "mailto" | "error">(
-    "idle"
-  );
+  const [status, setStatus] = useState<SubmitStatus>("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
   const reasonLabel = useMemo(() => {
@@ -107,7 +101,7 @@ export function ContactForm() {
     anchor.remove();
     setStatus("mailto");
     setStatusMessage(
-      "No online form service is connected yet. Your email app should open with a draft so your message is not lost. You can also call or email directly."
+      "We could not send your message online. Your email app should open with a draft so your message is not lost. You can also call the ministry directly."
     );
   };
 
@@ -124,16 +118,8 @@ export function ContactForm() {
     setStatus("submitting");
     setStatusMessage("");
 
-    const endpoint = pendingLinks.formEndpoint;
-
-    if (!endpoint) {
-      // DEVELOPER NOTE: Connect pendingLinks.formEndpoint before enabling remote POST.
-      submitViaMailto();
-      return;
-    }
-
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(pendingLinks.formEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -147,9 +133,15 @@ export function ContactForm() {
         }),
       });
 
-      if (!res.ok) throw new Error("Form endpoint returned an error");
+      const data = (await res.json().catch(() => null)) as
+        | { ok?: boolean; error?: string }
+        | null;
 
-      setStatus("idle");
+      if (!res.ok) {
+        throw new Error(data?.error ?? "Unable to send message.");
+      }
+
+      setStatus("success");
       setStatusMessage(
         "Your message was sent. The ministry will follow up when possible."
       );
@@ -161,12 +153,13 @@ export function ContactForm() {
         message: "",
         eligibilityAck: false,
       });
-    } catch {
-      // Never silently discard — fall back to mailto
+    } catch (error) {
       submitViaMailto();
       setStatus("error");
       setStatusMessage(
-        "The online form could not be reached. A draft email is being prepared so your message is not lost. You may also call or email directly."
+        error instanceof Error
+          ? `${error.message} A draft email is being prepared as a backup.`
+          : "Your message could not be sent online. A draft email is being prepared as a backup."
       );
     }
   };
@@ -299,7 +292,7 @@ export function ContactForm() {
           disabled={status === "submitting"}
           style={{ minWidth: "min(12rem, 100%)", width: "min(100%, 20rem)" }}
         >
-          {status === "submitting" ? "Preparing…" : "Send Message"}
+          {status === "submitting" ? "Sending…" : "Send Message"}
         </button>
       </form>
 
@@ -312,7 +305,10 @@ export function ContactForm() {
         {statusMessage && (
           <p
             style={{
-              color: status === "error" ? "#8b2e1f" : "var(--warm-brown)",
+              color:
+                status === "error" || status === "mailto"
+                  ? "#8b2e1f"
+                  : "var(--warm-brown)",
               maxWidth: "40rem",
             }}
           >
@@ -321,32 +317,24 @@ export function ContactForm() {
         )}
       </div>
 
-      {!pendingLinks.formEndpoint && (
-        <p
-          style={{
-            marginTop: "1.5rem",
-            fontSize: "0.95rem",
-            color: "var(--warm-brown)",
-            maxWidth: "40rem",
-          }}
-        >
-          Prefer not to use the form?{" "}
-          <a href={organization.phoneUrl} style={{ textDecoration: "underline" }}>
-            Call {organization.phone}
-          </a>{" "}
-          or{" "}
-          <a href={organization.emailUrl} style={{ textDecoration: "underline" }}>
-            email {organization.email}
-          </a>
-          .
-        </p>
-      )}
-
-      {/*
-        DEVELOPER NOTE:
-        Connect a real form backend by setting pendingLinks.formEndpoint
-        in src/data/config.ts. Until configured, submissions open a mailto draft.
-      */}
+      <p
+        style={{
+          marginTop: "1.5rem",
+          fontSize: "0.95rem",
+          color: "var(--warm-brown)",
+          maxWidth: "40rem",
+        }}
+      >
+        Prefer to reach out directly?{" "}
+        <a href={organization.phoneUrl} style={{ textDecoration: "underline" }}>
+          Call {organization.phone}
+        </a>{" "}
+        or{" "}
+        <a href={organization.emailUrl} style={{ textDecoration: "underline" }}>
+          email {organization.email}
+        </a>
+        .
+      </p>
     </div>
   );
 }
