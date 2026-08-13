@@ -101,6 +101,6 @@ export const values = [
   {
     title: "Community Care",
     description:
-      "Neighbors helping neighbors so summers in Liberty County feel safer.",
+      "Neighbors helping neighbors so summers in Liberty County and Baytown, Texas feel safer.",
   },
 ] as const;

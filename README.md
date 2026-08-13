@@ -1,6 +1,6 @@
 # Operation Air Ministry
 
-Production-ready multi-page website for Operation Air Ministry — a nonprofit ministry helping qualifying seniors on fixed incomes in Liberty County receive working air-conditioning units.
+Production-ready multi-page website for Operation Air Ministry — a nonprofit ministry helping qualifying seniors on fixed incomes in Liberty County and Baytown, Texas receive working air-conditioning units.
 
 ## Stack
 

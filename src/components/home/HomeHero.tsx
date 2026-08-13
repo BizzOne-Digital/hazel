@@ -101,7 +101,7 @@ export function HomeHero() {
 
       <div className="section-narrow" style={{ position: "relative", zIndex: 2, width: "100%" }}>
         <p className="eyebrow" style={{ color: "var(--sand)" }}>
-          Liberty County ministry
+          Serving {organization.location}
         </p>
         <SplitHeading
           as="h1"
@@ -119,9 +119,9 @@ export function HomeHero() {
           style={{ color: "var(--sand)", marginTop: "1.5rem", marginBottom: "2rem" }}
         >
           Dangerous summer heat can place seniors at serious risk. Operation Air
-          Ministry helps qualifying seniors on fixed incomes in Liberty County
-          receive a working air-conditioning unit for a safer, more comfortable
-          home.
+          Ministry helps qualifying seniors on fixed incomes in{" "}
+          {organization.location} receive a working air-conditioning unit for a
+          safer, more comfortable home.
         </p>
         <div className="cta-row">
           <MagneticCTA>

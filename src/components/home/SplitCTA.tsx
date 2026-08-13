@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { getAssistanceHref } from "@/lib/utils";
+import { organization } from "@/data/config";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -101,7 +102,7 @@ export function SplitCTA() {
         </h2>
         <p style={{ maxWidth: "28rem", marginBottom: "1.5rem" }}>
           Support the mission so volunteers can continue bringing cool air and
-          safer homes to Liberty County.
+          safer homes to {organization.location}.
         </p>
         <div className="cta-row">
           <ButtonLink href="/donate" variant="cool">

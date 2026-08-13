@@ -45,8 +45,9 @@ export function DonateHero() {
         </p>
         <p className="lead" style={{ color: "var(--sand)", marginTop: "1.25rem" }}>
           Donations help Operation Air Ministry source, provide, deliver and
-          install air-conditioning units for qualifying seniors in Liberty
-          County. Assistance is free to the senior — gifts keep that work going.
+          install air-conditioning units for qualifying seniors in{" "}
+          {organization.location}. Assistance is free to the senior — gifts keep
+          that work going.
         </p>
         {isPayPalConfigured() && (
           <div className="cta-row" style={{ marginTop: "1.75rem" }}>

@@ -6,10 +6,11 @@
 export const organization = {
   name: "Operation Air Ministry",
   shortName: "OAM",
-  tagline: "Bringing relief, dignity and safer homes to qualifying seniors in Liberty County.",
+  tagline:
+    "Bringing relief, dignity and safer homes to qualifying seniors in Liberty County and Baytown, Texas.",
   footerStatement:
-    "Helping qualifying seniors in Liberty County find relief from dangerous summer heat.",
-  location: "Liberty County",
+    "Helping qualifying seniors in Liberty County and Baytown, Texas find relief from dangerous summer heat.",
+  location: "Liberty County and Baytown, Texas",
   email: "hlove1957@aol.com",
   emailUrl: "mailto:hlove1957@aol.com",
   phone: "936-641-3428",
@@ -94,7 +95,7 @@ export const seoDefaults = {
   titleTemplate: "%s | Operation Air Ministry",
   defaultTitle: "Operation Air Ministry | Cooling Assistance for Seniors",
   defaultDescription:
-    "Operation Air Ministry helps qualifying seniors on fixed incomes in Liberty County access working air-conditioning units through sourcing, delivery and installation assistance.",
+    "Operation Air Ministry helps qualifying seniors on fixed incomes in Liberty County and Baytown, Texas access working air-conditioning units through sourcing, delivery and installation assistance.",
   /** PENDING: Replace with production canonical origin */
   canonicalBase: "https://www.operationairministry.example",
   locale: "en_US",
