@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <title>Operation Air Ministry</title>
+  <rect width="40" height="40" rx="10" fill="#25221F"/>
+  <circle cx="25" cy="14" r="8" fill="#D9783D"/>
+  <circle cx="25" cy="14" r="4" fill="#F5EBDD" opacity="0.35"/>
+  <path d="M7 27c6-6.5 14-9 22-7" stroke="#6F9C98" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M9 33c6.5-5 15-7 23-5" stroke="#C7DEDF" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
