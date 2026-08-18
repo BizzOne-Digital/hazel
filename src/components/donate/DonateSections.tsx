@@ -260,8 +260,7 @@ export function DonateOtherWays() {
           >
             {configured
               ? "Donations are processed by PayPal. Operation Air Ministry does not collect or store your payment details on this website."
-              : "Online giving through PayPal is being connected. Please use the phone or email options above in the meantime."}
-            {" "}
+              : "Online giving through PayPal is being connected. Please use the phone or email options above in the meantime."}{" "}
             For questions about receipts or how your gift is used, please contact
             the ministry directly.
           </p>
